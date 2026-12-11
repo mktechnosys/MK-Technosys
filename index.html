@@ -867,10 +867,6 @@ footer b{color:#fff;font-weight:650}
     if(file){var okType=/\.(pdf|doc|docx)$/i.test(file.name);if(!okType){err.textContent='Resume must be a PDF or Word file.';return}if(file.size>5*1024*1024){err.textContent='Resume is larger than 5 MB. Please upload a smaller file.';return}}
     var data={};new FormData(f).forEach(function(v,k){if(typeof v==='string')data[k]=v.trim()});
     if(data._honey)return;
-    if(!wantQ){delete data['Quantity / size'];delete data['Needed by'];delete data['Send quote by']}
-    var dt=new Date(),p2=function(x){return('0'+x).slice(-2)};
-    data['Ref no']='MK-'+(wantQ?'Q':'E')+'-'+p2(dt.getDate())+p2(dt.getMonth()+1)+'-'+(100+Math.floor(Math.random()*900));
-    data['Details']+='\n\n--- Ref: '+data['Ref no']+' | '+(wantQ?'Quotation | Qty: '+data['Quantity / size']+' | Needed by: '+data['Needed by']+' | Send by: '+data['Send quote by']:'Enquiry');
     if(CAREER_URL.indexOf('http')!==0){err.textContent='Applications open soon. Meanwhile, WhatsApp your resume to +91 96388 51961.';return}
     err.textContent='';btn.disabled=true;btn.textContent='Sending...';
     function send(){
