@@ -320,6 +320,28 @@ footer b{color:#fff;font-weight:650}
 .cartab:hover,.cartab:focus-visible{background:#09585F}
 .enqtab{transform:none}.enqtab#enqTab{top:calc(50% - 176px)}
 @media (max-width:640px){.enqtab#enqTab{top:auto}.cartab{top:auto;bottom:84px;padding:11px 16px;font-size:.88rem}}
+
+/* quotation option */
+.qsw{border:0;margin:16px 0 0;padding:0}
+.qsw legend{font-weight:600;font-size:.92rem;margin-bottom:8px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qopt{display:flex!important;gap:10px;align-items:flex-start;margin:0!important;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400!important;transition:border-color .2s,background .2s,box-shadow .2s}
+.qopt input{width:18px;height:18px;margin-top:3px;accent-color:#2357C6;flex:none}
+.qopt b{display:block;font-size:.95rem;color:var(--ink)}
+.qopt small{display:block;font-size:.82rem;color:var(--ink-2);line-height:1.35;margin-top:2px}
+.qopt:hover{border-color:#2357C6}
+.qopt:has(input:checked){border-color:#2357C6;background:#EEF3FD;box-shadow:0 4px 14px rgba(35,87,198,.15)}
+.qsw.bad .qopt{border-color:#B3261E}
+.qmore{margin-top:4px;padding:4px 16px 16px;border-left:4px solid #2357C6;background:#F6F8FC;border-radius:0 10px 10px 0;margin-top:12px}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.qopts,.qrow{grid-template-columns:1fr}}
+.sent{text-align:center;padding:14px 4px}
+.sent-ic{width:58px;height:58px;border-radius:50%;background:#1F8A4C;display:grid;place-items:center;margin:0 auto 6px}
+.sent-ic svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sent-ref{margin:12px auto;padding:12px 16px;border:1.5px dashed #2357C6;border-radius:10px;background:#EEF3FD;font-size:.85rem;color:var(--ink-2);max-width:320px}
+.sent-ref b{display:block;font-size:1.45rem;color:#023A8F;letter-spacing:.04em;margin-top:2px}
+.wa-go{border:0!important;display:inline-flex!important;align-items:center;gap:10px;justify-content:center;background:#1F8A4C!important;color:#fff!important;margin:10px 0 8px;padding:13px 22px!important}
+.wa-go svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
 </style>
 </head>
 <body>
@@ -537,7 +559,7 @@ footer b{color:#fff;font-weight:650}
       </div>
     </div>
     <form class="card" id="enq" novalidate>
-      <h3>Send us an enquiry</h3>
+      <h3>Send us an enquiry or get a quotation</h3>
       <div id="fields">
       <label for="n">Your name</label>
       <input id="n" name="Name" autocomplete="name" required>
@@ -555,16 +577,37 @@ footer b{color:#fff;font-weight:650}
         <option value="" disabled selected>Select one</option>
         <option>Video surveillance (CCTV cameras)</option><option>POS billing system</option><option>Barcode / RFID</option><option>EAS anti-theft</option><option>Fire alarm</option><option>Access control / video door phone</option><option>Intrusion detection / burglar alarm</option><option>Entrance control (turnstile / boom barrier)</option><option>Intercom system</option><option>Networking &amp; Wi-Fi</option><option>Cyber security / firewall</option><option>Data storage (NAS / SAN)</option><option>Backup &amp; disaster recovery</option><option>Cloud / Microsoft 365</option><option>VDI / virtualization</option><option>Software licences</option><option>Projection, audio &amp; video</option><option>PA system</option><option>Home / office automation</option><option>Light management (LMS)</option><option>Website development</option><option>Business email / domain</option><option>Android app</option><option>Web app</option><option>More than one of these</option>
       </select>
+      <fieldset class="qsw">
+        <legend>Would you like a quotation?</legend>
+        <div class="qopts">
+          <label class="qopt"><input type="radio" name="Request type" value="Quotation" id="qYes"><span><b>Yes, send me a quotation</b><small>We'll send a price by email or WhatsApp</small></span></label>
+          <label class="qopt"><input type="radio" name="Request type" value="Enquiry" id="qNo"><span><b>No, just a question</b><small>We'll call or email you back</small></span></label>
+        </div>
+      </fieldset>
+      <div class="qmore" id="qmore" hidden>
+        <label for="qq">Quantity or size</label>
+        <input id="qq" name="Quantity / size" placeholder="e.g. 4 cameras, 2 billing counters, 5-page website">
+        <div class="qrow">
+          <div><label for="qw">When do you need it?</label>
+          <select id="qw" name="Needed by"><option value="" disabled selected>Select one</option><option>Urgent, this week</option><option>Within this month</option><option>In 1 to 3 months</option><option>Just planning</option></select></div>
+          <div><label for="qv">Send the quotation by</label>
+          <select id="qv" name="Send quote by"><option>Email and WhatsApp</option><option>Email</option><option>WhatsApp</option></select></div>
+        </div>
+      </div>
       <label for="m">Details</label>
       <textarea id="m" name="Details" placeholder="Area, shop size, number of counters..." required></textarea>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="err" id="err" role="alert"></p>
       <button class="btn send" type="submit" id="sendbtn">Send enquiry</button>
-      <p class="note">All fields are required. We usually reply the same day.</p>
+      <p class="note">All fields are required. We usually reply the same day, and quotations within 24 hours.</p>
       </div>
       <div class="sent" id="sent" hidden>
-        <p class="sent-t">Thank you, your enquiry has been sent.</p>
-        <p class="note">We'll call or email you soon. For anything urgent, WhatsApp us on <a href="https://wa.me/919638851961" target="_blank" rel="noopener">+91 96388 51961</a>.</p>
+        <div class="sent-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <p class="sent-t" id="sentT">Thank you, your enquiry has been sent.</p>
+        <p class="sent-ref">Your reference number<b id="sentRef">MK-E-0000-000</b></p>
+        <p class="note" id="sentMsg">We'll call or email you soon.</p>
+        <a class="btn wa-go" id="sentWa" href="https://wa.me/919638851961" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Continue on WhatsApp</a>
+        <p class="note"><span id="sentMail">A confirmation has been emailed to you. </span>Quote this reference number when you call us on <a href="tel:+919638851961">+91 96388 51961</a>.</p>
       </div>
     </form>
   </div>
@@ -607,7 +650,7 @@ footer b{color:#fff;font-weight:650}
     </div>
   </form>
 </dialog>
-<button type="button" class="enqtab" id="enqTab" aria-label="Send us an enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Send enquiry</button>
+<button type="button" class="enqtab" id="enqTab" aria-label="Send an enquiry or get a quotation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Enquiry / Quote</button>
 <button type="button" class="enqtab cartab" data-careers aria-label="Apply for a job"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>Careers</button>
 <dialog class="cdlg edlg" id="enqDlg" aria-label="Send us an enquiry"><button type="button" class="cdlg-x edlg-x" id="enqX" aria-label="Close">&times;</button><div id="enqSlot"></div></dialog>
 <button type="button" class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -748,14 +791,22 @@ footer b{color:#fff;font-weight:650}
       ['s',function(v){return !!v},'Select what you need.'],
       ['m',function(v){return v.length>2},'Add a few details about your requirement.']
     ];
+    var qsw=f.querySelector('.qsw'),wantQ=document.getElementById('qYes').checked;
+    qsw.classList.remove('bad');
+    if(!wantQ&&!document.getElementById('qNo').checked){checks.splice(5,0,['qYes',function(){return false},'Tell us if you would like a quotation.'])}
+    else if(wantQ){checks.splice(5,0,['qq',function(v){return v.length>0},'Enter the quantity or size you need.'],['qw',function(v){return !!v},'Select when you need it.'])}
     for(var i=0;i<checks.length;i++){var el=document.getElementById(checks[i][0]);el.classList.remove('bad')}
     for(i=0;i<checks.length;i++){
       var el=document.getElementById(checks[i][0]);
-      if(!checks[i][1]((el.value||'').trim())){el.classList.add('bad');err.textContent=checks[i][2];el.focus();return}
+      if(!checks[i][1]((el.value||'').trim())){(el.type==='radio'?qsw:el).classList.add('bad');err.textContent=checks[i][2];el.focus();return}
     }
     err.textContent='';
     var data={};new FormData(f).forEach(function(v,k){data[k]=typeof v==='string'?v.trim():v});
     if(data._honey)return;
+    if(!wantQ){delete data['Quantity / size'];delete data['Needed by'];delete data['Send quote by']}
+    var dt=new Date(),p2=function(x){return('0'+x).slice(-2)};
+    data['Ref no']='MK-'+(wantQ?'Q':'E')+'-'+p2(dt.getDate())+p2(dt.getMonth()+1)+'-'+(100+Math.floor(Math.random()*900));
+    data['Details']+='\n\n--- Ref: '+data['Ref no']+' | '+(wantQ?'Quotation | Qty: '+data['Quantity / size']+' | Needed by: '+data['Needed by']+' | Send by: '+data['Send quote by']:'Enquiry');
     btn.disabled=true;btn.textContent='Sending...';
     var ac=window.AbortController?new AbortController():null, to=setTimeout(function(){if(ac)ac.abort()},20000);
     fetch('https://script.google.com/macros/s/AKfycbyXyWmgH5GuBwW5xwsGQurQLVR75fjZOiojMPme-8mG2-WOJB8fpRVyLdu74GK1gpzJ/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),redirect:'follow',signal:ac?ac.signal:undefined})
@@ -763,13 +814,25 @@ footer b{color:#fff;font-weight:650}
       .then(function(r){
         var ok=r&&(r.success===true||r.success==='true');
         if(!ok)throw new Error(r&&r.message||'failed');
+        var ref=r.ref||data['Ref no'],svc=data['Service needed'];
+        document.getElementById('sentRef').textContent=ref;
+        document.getElementById('sentT').textContent=wantQ?'Thank you, your quotation request is received.':'Thank you, your enquiry has been sent.';
+        document.getElementById('sentMsg').textContent=wantQ?'We\'ll send your quotation within 24 hours by '+data['Send quote by'].replace('Email','email')+'.':'We\'ll call or email you soon.';
+        var msg='Hi M K Technosys, I am '+data['Name']+'. My '+(wantQ?'quotation request':'enquiry')+' reference is '+ref+' for '+svc+(wantQ&&data['Quantity / size']?' ('+data['Quantity / size']+')':'')+'.';
+        document.getElementById('sentWa').href='https://wa.me/919638851961?text='+encodeURIComponent(msg);
+        document.getElementById('sentMail').hidden=!r.ref;
         document.getElementById('fields').hidden=true;document.getElementById('sent').hidden=false;
       })
       .catch(function(){
-        clearTimeout(to);btn.disabled=false;btn.textContent='Send enquiry';
+        clearTimeout(to);btn.disabled=false;btn.textContent=wantQ?'Request quotation':'Send enquiry';
         err.innerHTML='Sorry, it couldn\'t be sent. Please try again, or WhatsApp us on <a href="https://wa.me/919638851961" target="_blank" rel="noopener">+91 96388 51961</a>.';
       });
   });
+  document.querySelectorAll('#enq input[name="Request type"]').forEach(function(r){r.addEventListener('change',function(){
+    var y=document.getElementById('qYes').checked;document.getElementById('qmore').hidden=!y;
+    document.querySelector('#enq .qsw').classList.remove('bad');document.getElementById('err').textContent='';
+    document.getElementById('sendbtn').textContent=y?'Request quotation':'Send enquiry';
+  })});
   document.querySelectorAll('#enq input,#enq select,#enq textarea').forEach(function(el){
     el.addEventListener('input',function(){el.classList.remove('bad');document.getElementById('err').textContent=''});
     el.addEventListener('change',function(){el.classList.remove('bad')});
@@ -804,6 +867,10 @@ footer b{color:#fff;font-weight:650}
     if(file){var okType=/\.(pdf|doc|docx)$/i.test(file.name);if(!okType){err.textContent='Resume must be a PDF or Word file.';return}if(file.size>5*1024*1024){err.textContent='Resume is larger than 5 MB. Please upload a smaller file.';return}}
     var data={};new FormData(f).forEach(function(v,k){if(typeof v==='string')data[k]=v.trim()});
     if(data._honey)return;
+    if(!wantQ){delete data['Quantity / size'];delete data['Needed by'];delete data['Send quote by']}
+    var dt=new Date(),p2=function(x){return('0'+x).slice(-2)};
+    data['Ref no']='MK-'+(wantQ?'Q':'E')+'-'+p2(dt.getDate())+p2(dt.getMonth()+1)+'-'+(100+Math.floor(Math.random()*900));
+    data['Details']+='\n\n--- Ref: '+data['Ref no']+' | '+(wantQ?'Quotation | Qty: '+data['Quantity / size']+' | Needed by: '+data['Needed by']+' | Send by: '+data['Send quote by']:'Enquiry');
     if(CAREER_URL.indexOf('http')!==0){err.textContent='Applications open soon. Meanwhile, WhatsApp your resume to +91 96388 51961.';return}
     err.textContent='';btn.disabled=true;btn.textContent='Sending...';
     function send(){
