@@ -309,6 +309,17 @@ footer b{color:#fff;font-weight:650}
 .edlg form.card{box-shadow:none;border:0;margin:0}
 .edlg .edlg-x{position:absolute;right:14px;top:14px;z-index:2}
 @media (max-width:640px){.enqtab{top:auto;bottom:18px;right:auto;left:18px;transform:none;writing-mode:horizontal-tb;rotate:none;border-radius:999px;padding:14px 18px}.enqtab svg{rotate:none}.enqtab:hover{padding-right:18px}}
+
+.svc li:has(.sic){display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:start}
+.svc li .sic{grid-row:span 2;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,#fff);margin-top:2px;transition:background .2s,transform .2s}
+.svc li .sic svg{width:21px;height:21px;fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.svc li:hover .sic{background:var(--c);transform:scale(1.08)}
+.svc li:hover .sic svg{stroke:#fff}
+/* careers side tab */
+.cartab{background:#0E7C86;top:calc(50% + 4px)}
+.cartab:hover,.cartab:focus-visible{background:#09585F}
+.enqtab{transform:none}.enqtab#enqTab{top:calc(50% - 176px)}
+@media (max-width:640px){.enqtab#enqTab{top:auto}.cartab{top:auto;bottom:84px;padding:11px 16px;font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -362,54 +373,54 @@ footer b{color:#fff;font-weight:650}
         <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h3l4 20h20l4-14H12"/><circle cx="16" cy="35" r="2.5"/><circle cx="31" cy="35" r="2.5"/><path d="M19 14v8M23 14v8M27 14v8"/></svg></span><h3>Retail &amp; RFID</h3></div>
         <p class="for">Bill faster, track every item and stop stock walking out of the door.</p>
         <ul>
-          <li><b>Point of Sale (POS)</b> Billing software and hardware</li>
-          <li><b>RFID &amp; barcode</b> Scanners, label printers and tags</li>
-          <li><b>EAS anti-theft</b> Gates, tags and deactivators</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="11" rx="1.5"/><path d="M8 7h8M2 21h20l-2-7H4z"/></svg></i><b>Point of Sale (POS)</b> Billing software and hardware</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14"/></svg></i><b>RFID &amp; barcode</b> Scanners, label printers and tags</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V5a3 3 0 0 1 6 0v16M12 21V9a3 3 0 0 1 6 0v12M3 21h18"/></svg></i><b>EAS anti-theft</b> Gates, tags and deactivators</li>
         </ul>
       </article>
       <article class="svc" id="svc-security" style="--c:var(--sec)">
         <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg></span><h3>Security &amp; safety</h3></div>
         <p class="for">See what happens on your premises from your phone, and know the moment something is wrong.</p>
         <ul>
-          <li><b>Video surveillance</b> CCTV with mobile viewing</li>
-          <li><b>Fire alarm</b> Detection and control panels</li>
-          <li><b>Access control</b> Fingerprint, card and face locks, and video door phones</li>
-          <li><b>Intrusion detection</b> Burglar alarms and sensors</li>
-          <li><b>Entrance control</b> Turnstiles, boom barriers and gates</li>
-          <li><b>Intercom systems</b> Instant calling between cabins, floors and the gate</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l13-3 2 6-13 3z"/><path d="M8 12l1 4h-5M16 9l4 2v4l-4-1"/></svg></i><b>Video surveillance</b> CCTV with mobile viewing</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></i><b>Fire alarm</b> Detection and control panels</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="10" r="2.5"/><path d="M9 16h6"/></svg></i><b>Access control</b> Fingerprint, card and face locks, and video door phones</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"/></svg></i><b>Intrusion detection</b> Burglar alarms and sensors</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8h4v13M8 11h13"/><circle cx="6" cy="5" r="1.5"/></svg></i><b>Entrance control</b> Turnstiles, boom barriers and gates</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></i><b>Intercom systems</b> Instant calling between cabins, floors and the gate</li>
         </ul>
       </article>
       <article class="svc" id="svc-it" style="--c:var(--itn)">
         <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="10" rx="2"/><rect x="5" y="33" width="14" height="10" rx="2"/><rect x="29" y="33" width="14" height="10" rx="2"/><path d="M24 15v9M12 33v-9h24v9"/></svg></span><h3>IT &amp; networking</h3></div>
         <p class="for">A fast, secure network and IT setup that keeps your business data safe and your work running.</p>
         <ul>
-          <li><b>Networking &amp; Wi-Fi</b> Structured cabling, racks, switches, routers and Wi-Fi coverage</li>
-          <li><b>Cyber security</b> Firewalls, endpoint protection and antivirus, set up and managed</li>
-          <li><b>Data storage</b> NAS and SAN storage that keeps business data safe and easy to access</li>
-          <li><b>Backup &amp; disaster recovery</b> Automatic backups and quick recovery, so work doesn't stop after a failure</li>
-          <li><b>Cloud services</b> Microsoft 365, cloud servers and moving your systems to the cloud</li>
-          <li><b>VDI &amp; virtualization</b> Virtual desktops, server virtualization and thin clients</li>
-          <li><b>Licensed software</b> Genuine licences for Microsoft, Adobe, Autodesk, antivirus and more, with installation and support</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg></i><b>Networking &amp; Wi-Fi</b> Structured cabling, racks, switches, routers and Wi-Fi coverage</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg></i><b>Cyber security</b> Firewalls, endpoint protection and antivirus, set up and managed</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i><b>Data storage</b> NAS and SAN storage that keeps business data safe and easy to access</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg></i><b>Backup &amp; disaster recovery</b> Automatic backups and quick recovery, so work doesn't stop after a failure</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h11a4 4 0 0 0 .5-8A6 6 0 0 0 7 8.5 4.8 4.8 0 0 0 7 18z"/></svg></i><b>Cloud services</b> Microsoft 365, cloud servers and moving your systems to the cloud</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="12" height="9" rx="1.5"/><rect x="9" y="10" width="12" height="9" rx="1.5"/></svg></i><b>VDI &amp; virtualization</b> Virtual desktops, server virtualization and thin clients</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 15.6 7 18.2l1-5.5-4-3.9 5.5-.8z"/></svg></i><b>Licensed software</b> Genuine licences for Microsoft, Adobe, Autodesk, antivirus and more, with installation and support</li>
         </ul>
       </article>
       <article class="svc" id="svc-av" style="--c:var(--net)">
         <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="24" rx="3"/><path d="M20 16v10l9-5z"/><path d="M16 40h16M24 33v7"/></svg></span><h3>AV &amp; automation</h3></div>
         <p class="for">Rooms that sound and look right, and buildings that work at the press of a button.</p>
         <ul>
-          <li><b>Projection, audio &amp; video</b> For meeting rooms, classrooms and halls</li>
-          <li><b>PA system</b> Public address systems for announcements and background music in shops, offices, factories and schools</li>
-          <li><b>Home &amp; office automation</b> For lights, curtains, AC and scenes</li>
-          <li><b>LMS</b> Light management systems for offices, showrooms and buildings</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="15" cy="12" r="3"/><path d="M6 10h3"/></svg></i><b>Projection, audio &amp; video</b> For meeting rooms, classrooms and halls</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l7 5V5L6 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></i><b>PA system</b> Public address systems for announcements and background music in shops, offices, factories and schools</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M12 12v4M9.5 13.5a3.5 3.5 0 1 0 5 0"/></svg></i><b>Home &amp; office automation</b> For lights, curtains, AC and scenes</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 8v6"/></svg></i><b>LMS</b> Light management systems for offices, showrooms and buildings</li>
         </ul>
       </article>
       <article class="svc" id="svc-digital" style="--c:var(--dig)">
         <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="3"/><path d="M5 15h38"/><path d="M19 22l-5 5 5 5M29 22l5 5-5 5"/><path d="M16 42h16"/></svg></span><h3>Digital &amp; software</h3></div>
         <p class="for">Get your business online with a website, professional email and apps your customers and staff will actually use.</p>
         <ul>
-          <li><b>Website development</b> Fast, mobile-friendly business websites, with hosting and updates included</li>
-          <li><b>Business email &amp; domains</b> Your own domain name and professional email such as info@yourbusiness.com, set up and managed for you</li>
-          <li><b>Android app development</b> Custom apps for your customers or staff, published on Google Play</li>
-          <li><b>Web app development</b> Online software such as billing, CRM, order and stock management, built around how your business works</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><b>Website development</b> Fast, mobile-friendly business websites, with hosting and updates included</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><b>Business email &amp; domains</b> Your own domain name and professional email such as info@yourbusiness.com, set up and managed for you</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></i><b>Android app development</b> Custom apps for your customers or staff, published on Google Play</li>
+          <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></i><b>Web app development</b> Online software such as billing, CRM, order and stock management, built around how your business works</li>
         </ul>
       </article>
     </div>
@@ -597,6 +608,7 @@ footer b{color:#fff;font-weight:650}
   </form>
 </dialog>
 <button type="button" class="enqtab" id="enqTab" aria-label="Send us an enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Send enquiry</button>
+<button type="button" class="enqtab cartab" data-careers aria-label="Apply for a job"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>Careers</button>
 <dialog class="cdlg edlg" id="enqDlg" aria-label="Send us an enquiry"><button type="button" class="cdlg-x edlg-x" id="enqX" aria-label="Close">&times;</button><div id="enqSlot"></div></dialog>
 <button type="button" class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <a class="fab" href="https://wa.me/919638851961" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
