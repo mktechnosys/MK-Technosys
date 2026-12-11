@@ -285,6 +285,30 @@ footer b{color:#fff;font-weight:650}
 .totop.show{opacity:1;visibility:visible;transform:none}
 .totop:hover,.totop:focus-visible{background:#2357C6}
 .totop svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* service jump chips, icons, hover glow */
+.svjump{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 26px}
+.svjump a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink);font-weight:650;font-size:.95rem;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s}
+.svjump svg{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.svjump a:hover,.svjump a:focus-visible{background:var(--paper);transform:translateY(-3px);border-color:var(--c);color:var(--c);box-shadow:0 8px 20px rgba(20,32,46,.14)}
+.svhd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.svhd h3{margin:0}
+.svic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--c);box-shadow:0 6px 14px rgba(20,32,46,.18)}
+.svic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.svc{transition:transform .25s ease,box-shadow .25s ease;scroll-margin-top:150px}
+.svc:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 18px 40px -6px var(--c),0 0 0 1px var(--c);z-index:2}
+.svc:hover .svic{transform:rotate(-6deg) scale(1.08)}
+.svic{transition:transform .25s ease}
+.svc.flash{animation:svflash 1.6s ease}
+@keyframes svflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--c),0 18px 40px -6px var(--c)}}
+@media (max-width:640px){.svjump{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-20px}.svjump a{flex:none}}
+/* enquiry side tab + pop-up */
+.enqtab{position:fixed;right:0;top:50%;z-index:30;transform:translateY(-50%);writing-mode:vertical-rl;rotate:180deg;background:#2357C6;color:#fff;border:0;border-radius:0 10px 10px 0;padding:16px 10px;font:700 .95rem var(--f);letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px rgba(20,32,46,.28);display:flex;align-items:center;gap:8px;transition:padding .2s,background .2s}
+.enqtab:hover,.enqtab:focus-visible{background:#023A8F;padding-right:14px}
+.enqtab svg{width:18px;height:18px;rotate:90deg;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.edlg form.card{box-shadow:none;border:0;margin:0}
+.edlg .edlg-x{position:absolute;right:14px;top:14px;z-index:2}
+@media (max-width:640px){.enqtab{top:auto;bottom:18px;right:auto;left:18px;transform:none;writing-mode:horizontal-tb;rotate:none;border-radius:999px;padding:14px 18px}.enqtab svg{rotate:none}.enqtab:hover{padding-right:18px}}
 </style>
 </head>
 <body>
@@ -332,9 +356,10 @@ footer b{color:#fff;font-weight:650}
   <div class="wrap">
     <h2>What we set up</h2>
     <p class="intro">From security and billing systems to websites and apps, one team sets it all up, trains your staff and stays on call afterwards.</p>
+    <nav class="svjump" aria-label="Jump to a service"><a href="#svc-retail" style="--c:var(--ret)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h3l4 20h20l4-14H12"/><circle cx="16" cy="35" r="2.5"/><circle cx="31" cy="35" r="2.5"/><path d="M19 14v8M23 14v8M27 14v8"/></svg>Retail &amp; RFID</a><a href="#svc-security" style="--c:var(--sec)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg>Security &amp; safety</a><a href="#svc-it" style="--c:var(--itn)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="10" rx="2"/><rect x="5" y="33" width="14" height="10" rx="2"/><rect x="29" y="33" width="14" height="10" rx="2"/><path d="M24 15v9M12 33v-9h24v9"/></svg>IT &amp; networking</a><a href="#svc-av" style="--c:var(--net)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="24" rx="3"/><path d="M20 16v10l9-5z"/><path d="M16 40h16M24 33v7"/></svg>AV &amp; automation</a><a href="#svc-digital" style="--c:var(--dig)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="3"/><path d="M5 15h38"/><path d="M19 22l-5 5 5 5M29 22l5 5-5 5"/><path d="M16 42h16"/></svg>Digital &amp; software</a></nav>
     <div class="cols">
-      <article class="svc" style="--c:var(--ret)">
-        <h3>Retail &amp; RFID</h3>
+      <article class="svc" id="svc-retail" style="--c:var(--ret)">
+        <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h3l4 20h20l4-14H12"/><circle cx="16" cy="35" r="2.5"/><circle cx="31" cy="35" r="2.5"/><path d="M19 14v8M23 14v8M27 14v8"/></svg></span><h3>Retail &amp; RFID</h3></div>
         <p class="for">Bill faster, track every item and stop stock walking out of the door.</p>
         <ul>
           <li><b>Point of Sale (POS)</b> Billing software and hardware</li>
@@ -342,8 +367,8 @@ footer b{color:#fff;font-weight:650}
           <li><b>EAS anti-theft</b> Gates, tags and deactivators</li>
         </ul>
       </article>
-      <article class="svc" style="--c:var(--sec)">
-        <h3>Security &amp; safety</h3>
+      <article class="svc" id="svc-security" style="--c:var(--sec)">
+        <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg></span><h3>Security &amp; safety</h3></div>
         <p class="for">See what happens on your premises from your phone, and know the moment something is wrong.</p>
         <ul>
           <li><b>Video surveillance</b> CCTV with mobile viewing</li>
@@ -354,8 +379,8 @@ footer b{color:#fff;font-weight:650}
           <li><b>Intercom systems</b> Instant calling between cabins, floors and the gate</li>
         </ul>
       </article>
-      <article class="svc" style="--c:var(--itn)">
-        <h3>IT &amp; networking</h3>
+      <article class="svc" id="svc-it" style="--c:var(--itn)">
+        <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="10" rx="2"/><rect x="5" y="33" width="14" height="10" rx="2"/><rect x="29" y="33" width="14" height="10" rx="2"/><path d="M24 15v9M12 33v-9h24v9"/></svg></span><h3>IT &amp; networking</h3></div>
         <p class="for">A fast, secure network and IT setup that keeps your business data safe and your work running.</p>
         <ul>
           <li><b>Networking &amp; Wi-Fi</b> Structured cabling, racks, switches, routers and Wi-Fi coverage</li>
@@ -367,8 +392,8 @@ footer b{color:#fff;font-weight:650}
           <li><b>Licensed software</b> Genuine licences for Microsoft, Adobe, Autodesk, antivirus and more, with installation and support</li>
         </ul>
       </article>
-      <article class="svc" style="--c:var(--net)">
-        <h3>AV &amp; automation</h3>
+      <article class="svc" id="svc-av" style="--c:var(--net)">
+        <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="24" rx="3"/><path d="M20 16v10l9-5z"/><path d="M16 40h16M24 33v7"/></svg></span><h3>AV &amp; automation</h3></div>
         <p class="for">Rooms that sound and look right, and buildings that work at the press of a button.</p>
         <ul>
           <li><b>Projection, audio &amp; video</b> For meeting rooms, classrooms and halls</li>
@@ -377,8 +402,8 @@ footer b{color:#fff;font-weight:650}
           <li><b>LMS</b> Light management systems for offices, showrooms and buildings</li>
         </ul>
       </article>
-      <article class="svc" style="--c:var(--dig)">
-        <h3>Digital &amp; software</h3>
+      <article class="svc" id="svc-digital" style="--c:var(--dig)">
+        <div class="svhd"><span class="svic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="28" rx="3"/><path d="M5 15h38"/><path d="M19 22l-5 5 5 5M29 22l5 5-5 5"/><path d="M16 42h16"/></svg></span><h3>Digital &amp; software</h3></div>
         <p class="for">Get your business online with a website, professional email and apps your customers and staff will actually use.</p>
         <ul>
           <li><b>Website development</b> Fast, mobile-friendly business websites, with hosting and updates included</li>
@@ -571,6 +596,8 @@ footer b{color:#fff;font-weight:650}
     </div>
   </form>
 </dialog>
+<button type="button" class="enqtab" id="enqTab" aria-label="Send us an enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg>Send enquiry</button>
+<dialog class="cdlg edlg" id="enqDlg" aria-label="Send us an enquiry"><button type="button" class="cdlg-x edlg-x" id="enqX" aria-label="Close">&times;</button><div id="enqSlot"></div></dialog>
 <button type="button" class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <a class="fab" href="https://wa.me/919638851961" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
@@ -777,6 +804,20 @@ footer b{color:#fff;font-weight:650}
     if(file){var rd=new FileReader();rd.onload=function(){data.resumeName=file.name;data.resumeType=file.type||'application/octet-stream';data.resumeData=String(rd.result).split(',')[1];send()};rd.onerror=function(){btn.disabled=false;btn.textContent='Submit application';err.textContent='Could not read the resume file. Try another file.'};rd.readAsDataURL(file)}
     else send();
   });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.svjump a').forEach(function(a){a.addEventListener('click',function(){var t=document.querySelector(a.getAttribute('href'));if(!t)return;t.classList.remove('flash');void t.offsetWidth;setTimeout(function(){t.classList.add('flash');setTimeout(function(){t.classList.remove('flash')},1700)},450)})});
+  var d=document.getElementById('enqDlg'),slot=document.getElementById('enqSlot'),f=document.getElementById('enq'),home=document.createComment('enq-home');
+  if(!d||!f||!d.showModal)return;
+  f.parentNode.insertBefore(home,f);
+  document.getElementById('enqTab').addEventListener('click',function(){slot.appendChild(f);d.showModal()});
+  document.getElementById('enqX').addEventListener('click',function(){d.close()});
+  d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  d.addEventListener('close',function(){home.parentNode.insertBefore(f,home)});
+  var c=document.getElementById('contact'),tab=document.getElementById('enqTab');
+  if('IntersectionObserver' in window&&c)new IntersectionObserver(function(es){tab.style.display=es[0].isIntersecting&&!d.open?'none':''},{threshold:.25}).observe(c);
 })();
 </script>
 </body>
