@@ -345,6 +345,7 @@ footer b{color:#fff;font-weight:650}
 
 .qlbl{font-weight:600;font-size:.92rem;margin:14px 0 8px}
 .qlbl .opt{font-weight:400;color:var(--ink-2);font-size:.82rem}
+#enq label .opt{font-weight:400;color:var(--ink-2);font-size:.82rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;border-radius:12px}
 .chip{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 .9rem var(--f);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .15s}
 .chip:hover{border-color:#2357C6;transform:translateY(-1px)}
@@ -611,6 +612,12 @@ nav a.enq:hover,nav a.enq:focus-visible{background:#2357C6;color:#fff}
         <input type="hidden" id="qw" name="Needed by">
         <label for="qv">Send the quotation by</label>
         <select id="qv" name="Send quote by"><option>Email and WhatsApp</option><option>Email</option><option>WhatsApp</option></select>
+        <div class="qrow">
+          <div><label for="qco">Company name <span class="opt">(optional)</span></label>
+          <input id="qco" name="Company" autocomplete="organization" placeholder="e.g. Patel Super Mart"></div>
+          <div><label for="qad">Site address <span class="opt">(optional)</span></label>
+          <input id="qad" name="Site address" autocomplete="street-address" placeholder="e.g. Shop 4, Bopal, Ahmedabad"></div>
+        </div>
       </div>
       <p class="qlbl" id="qtLbl">Best time to call you <span class="opt">(optional)</span></p>
       <div class="chips" id="qtChips" role="radiogroup" aria-labelledby="qtLbl"></div>
@@ -620,7 +627,7 @@ nav a.enq:hover,nav a.enq:focus-visible{background:#2357C6;color:#fff}
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="err" id="err" role="alert"></p>
       <button class="btn send" type="submit" id="sendbtn">Send enquiry</button>
-      <p class="note">All fields except best time to call are required. We usually reply the same day, and quotations within 24 hours.</p>
+      <p class="note">Fields marked optional can be left blank. We usually reply the same day, and quotations within 24 hours.</p>
       </div>
       <div class="sent" id="sent" hidden>
         <div class="sent-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -824,10 +831,10 @@ nav a.enq:hover,nav a.enq:focus-visible{background:#2357C6;color:#fff}
     err.textContent='';
     var data={};new FormData(f).forEach(function(v,k){data[k]=typeof v==='string'?v.trim():v});
     if(data._honey)return;
-    if(!wantQ){delete data['Quantity / size'];delete data['Needed by'];delete data['Send quote by']}
+    if(!wantQ){delete data['Quantity / size'];delete data['Needed by'];delete data['Send quote by'];delete data['Company'];delete data['Site address']}
     var dt=new Date(),p2=function(x){return('0'+x).slice(-2)};
     data['Ref no']='MK-'+(wantQ?'Q':'E')+'-'+p2(dt.getDate())+p2(dt.getMonth()+1)+'-'+(100+Math.floor(Math.random()*900));
-    data['Details']+='\n\n--- Ref: '+data['Ref no']+' | '+(wantQ?'Quotation | Qty: '+data['Quantity / size']+' | Needed by: '+data['Needed by']+' | Send by: '+data['Send quote by']:'Enquiry')+(data['Best time to call']?' | Call: '+data['Best time to call']:'');
+    data['Details']+='\n\n--- Ref: '+data['Ref no']+' | '+(wantQ?'Quotation | Qty: '+data['Quantity / size']+' | Needed by: '+data['Needed by']+' | Send by: '+data['Send quote by']+(data['Company']?' | Company: '+data['Company']:'')+(data['Site address']?' | Address: '+data['Site address']:''):'Enquiry')+(data['Best time to call']?' | Call: '+data['Best time to call']:'');
     btn.disabled=true;btn.textContent='Sending...';
     var ac=window.AbortController?new AbortController():null, to=setTimeout(function(){if(ac)ac.abort()},20000);
     fetch('https://script.google.com/macros/s/AKfycbyXyWmgH5GuBwW5xwsGQurQLVR75fjZOiojMPme-8mG2-WOJB8fpRVyLdu74GK1gpzJ/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),redirect:'follow',signal:ac?ac.signal:undefined})
