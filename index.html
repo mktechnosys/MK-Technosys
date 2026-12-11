@@ -352,22 +352,6 @@ footer b{color:#fff;font-weight:650}
 .chip.ns{border-style:dashed;color:var(--ink-2)}
 .chip.ns[aria-checked="true"]{color:#fff}
 .chips.bad{outline:2px solid #B3261E;outline-offset:4px}
-
-.fsteps{display:flex;align-items:center;gap:8px;margin:6px 0 4px}
-.sdot{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:#E3E8F0;color:var(--ink-2);transition:background .3s,color .3s}
-.sdot.on{background:#2357C6;color:#fff}
-.sdot.done{background:#1F8A4C;color:#fff}
-.sbar{flex:1;height:4px;border-radius:4px;background:#E3E8F0;overflow:hidden}
-.sbar b{display:block;height:100%;width:0;background:#2357C6;transition:width .4s}
-.stitle{font-weight:700;color:#023A8F;font-size:.95rem;margin:4px 0 0}
-.st1,.st2{animation:stin .35s ease}
-@keyframes stin{from{opacity:0}to{opacity:1}}
-.sbtns{display:flex;gap:10px}
-.sbtns .send{flex:1;width:auto!important;min-width:0}
-.btn.back{background:#fff;color:var(--ink);border:1.5px solid var(--line);flex:none;width:auto!important;padding-left:18px;padding-right:18px}
-.btn.back:hover{border-color:var(--ink)}
-#nextbtn{width:100%}
-#nextbtn[hidden],#sbtns[hidden],#st1[hidden],#st2[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -587,9 +571,17 @@ footer b{color:#fff;font-weight:650}
     <form class="card" id="enq" novalidate>
       <h3>Send us an enquiry or get a quotation</h3>
       <div id="fields">
-      <div class="fsteps" aria-hidden="true"><span class="sdot on" id="sd1">1</span><i class="sbar"><b id="sbar"></b></i><span class="sdot" id="sd2">2</span></div>
-      <p class="stitle" id="stitle">Step 1 of 2: Your requirement</p>
-      <div class="st1" id="st1">
+      <label for="n">Your name</label>
+      <input id="n" name="Name" autocomplete="name" required>
+      <label for="ph">Mobile number</label>
+      <input id="ph" name="Mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required>
+      <label for="em">Email</label>
+      <input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="t">Type of business</label>
+      <select id="t" name="Business type" required>
+        <option value="" disabled selected>Select one</option>
+        <option>Retail shop</option><option>Supermarket / mart</option><option>Showroom</option><option>Restaurant / cafe</option><option>Hotel / resort</option><option>Office / corporate</option><option>Factory / warehouse</option><option>School / college / coaching</option><option>Hospital / clinic</option><option>Bank / finance office</option><option>Housing society / apartment</option><option>Shopping mall / commercial complex</option><option>Government / institution</option><option>Startup / online business</option><option>Home</option><option>Other</option>
+      </select>
       <label for="s">What do you need?</label>
       <select id="s" name="Service needed" required>
         <option value="" disabled selected>Select one</option>
@@ -612,29 +604,14 @@ footer b{color:#fff;font-weight:650}
         <label for="qv">Send the quotation by</label>
         <select id="qv" name="Send quote by"><option>Email and WhatsApp</option><option>Email</option><option>WhatsApp</option></select>
       </div>
-      <label for="t">Type of business</label>
-      <select id="t" name="Business type" required>
-        <option value="" disabled selected>Select one</option>
-        <option>Retail shop</option><option>Supermarket / mart</option><option>Showroom</option><option>Restaurant / cafe</option><option>Hotel / resort</option><option>Office / corporate</option><option>Factory / warehouse</option><option>School / college / coaching</option><option>Hospital / clinic</option><option>Bank / finance office</option><option>Housing society / apartment</option><option>Shopping mall / commercial complex</option><option>Government / institution</option><option>Startup / online business</option><option>Home</option><option>Other</option>
-      </select>
-      <label for="m">Details</label>
-      <textarea id="m" name="Details" placeholder="Area, shop size, number of counters..." required></textarea>
-      </div>
-      <div class="st2" id="st2" hidden>
-      <label for="n">Your name</label>
-      <input id="n" name="Name" autocomplete="name" required>
-      <label for="ph">Mobile number</label>
-      <input id="ph" name="Mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required>
-      <label for="em">Email</label>
-      <input id="em" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <p class="qlbl" id="qtLbl">Best time to call you <span class="opt">(optional)</span></p>
       <div class="chips" id="qtChips" role="radiogroup" aria-labelledby="qtLbl"></div>
       <input type="hidden" id="qt" name="Best time to call">
-      </div>
+      <label for="m">Details</label>
+      <textarea id="m" name="Details" placeholder="Area, shop size, number of counters..." required></textarea>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="err" id="err" role="alert"></p>
-      <button class="btn send" type="button" id="nextbtn">Next: your details &rarr;</button>
-      <div class="sbtns" id="sbtns" hidden><button type="button" class="btn back" id="backbtn">&larr; Back</button><button class="btn send" type="submit" id="sendbtn">Send enquiry</button></div>
+      <button class="btn send" type="submit" id="sendbtn">Send enquiry</button>
       <p class="note">All fields except best time to call are required. We usually reply the same day, and quotations within 24 hours.</p>
       </div>
       <div class="sent" id="sent" hidden>
@@ -818,7 +795,6 @@ footer b{color:#fff;font-weight:650}
 
   document.getElementById('enq').addEventListener('submit',function(e){
     e.preventDefault();
-    if(window.mkStep&&mkStep()===1){mkNext();return}
     var f=this, err=document.getElementById('err'), btn=document.getElementById('sendbtn');
     var checks=[
       ['n',function(v){return v.length>1},'Enter your name.'],
@@ -835,7 +811,7 @@ footer b{color:#fff;font-weight:650}
     for(var i=0;i<checks.length;i++){var el=document.getElementById(checks[i][0]);el.classList.remove('bad')}
     for(i=0;i<checks.length;i++){
       var el=document.getElementById(checks[i][0]);
-      if(!checks[i][1]((el.value||'').trim())){if(window.mkGo&&el.closest('#st1'))mkGo(1);var bx=el.type==='radio'?qsw:(el.type==='hidden'?document.getElementById(el.id+'Chips'):el);bx.classList.add('bad');err.textContent=checks[i][2];if(el.type==='hidden')bx.scrollIntoView({block:'center',behavior:'smooth'});else el.focus();return}
+      if(!checks[i][1]((el.value||'').trim())){var bx=el.type==='radio'?qsw:(el.type==='hidden'?document.getElementById(el.id+'Chips'):el);bx.classList.add('bad');err.textContent=checks[i][2];if(el.type==='hidden')bx.scrollIntoView({block:'center',behavior:'smooth'});else el.focus();return}
     }
     err.textContent='';
     var data={};new FormData(f).forEach(function(v,k){data[k]=typeof v==='string'?v.trim():v});
@@ -976,31 +952,6 @@ footer b{color:#fff;font-weight:650}
   sel.addEventListener('change',setQ);setQ();
   chips(document.getElementById('qwChips'),document.getElementById('qw'),['Urgent (within 7 days)','Within 15 days','This month','In 1 to 3 months','Just exploring']);
   chips(document.getElementById('qtChips'),document.getElementById('qt'),['Morning','Afternoon','Evening']);
-})();
-</script>
-<script>
-(function(){
-  var st1=document.getElementById('st1'),st2=document.getElementById('st2');if(!st1)return;
-  var nb=document.getElementById('nextbtn'),sb=document.getElementById('sbtns'),err=document.getElementById('err'),cur=1;
-  function go(n){cur=n;st1.hidden=n!==1;st2.hidden=n!==2;nb.hidden=n!==1;sb.hidden=n!==2;
-    document.getElementById('sd1').className='sdot '+(n===2?'done':'on');document.getElementById('sd1').textContent=n===2?'✓':'1';
-    document.getElementById('sd2').className='sdot'+(n===2?' on':'');document.getElementById('sbar').style.width=n===2?'100%':'0';
-    document.getElementById('stitle').textContent=n===1?'Step 1 of 2: Your requirement':'Step 2 of 2: Your contact details';
-    var f=document.getElementById('enq'),dl=f.closest('dialog');if(dl)dl.scrollTop=0;else f.scrollIntoView({block:'start',behavior:'smooth'});
-    if(n===2)setTimeout(function(){document.getElementById('n').focus({preventScroll:true})},350)}
-  function bad(el,msg,box){(box||el).classList.add('bad');err.textContent=msg;(box||el).scrollIntoView({block:'center',behavior:'smooth'});if(!box)el.focus({preventScroll:true});return false}
-  function ok1(){
-    var s=document.getElementById('s'),t=document.getElementById('t'),m=document.getElementById('m'),y=document.getElementById('qYes').checked,no=document.getElementById('qNo').checked;
-    if(!s.value)return bad(s,'Select what you need.');
-    if(!y&&!no)return bad(document.getElementById('qYes'),'Tell us if you would like a quotation.',document.querySelector('#enq .qsw'));
-    if(y&&!document.getElementById('qq').value)return bad(null,'Choose the quantity or size you need.',document.getElementById('qqChips'));
-    if(y&&!document.getElementById('qw').value)return bad(null,'Choose when you need it.',document.getElementById('qwChips'));
-    if(!t.value)return bad(t,'Select your type of business.');
-    if(m.value.trim().length<3)return bad(m,'Add a few details about your requirement.');
-    err.textContent='';return true}
-  window.mkStep=function(){return cur};window.mkGo=go;window.mkNext=function(){if(ok1())go(2)};
-  nb.addEventListener('click',mkNext);
-  document.getElementById('backbtn').addEventListener('click',function(){err.textContent='';go(1)});
 })();
 </script>
 </body>
