@@ -342,6 +342,16 @@ footer b{color:#fff;font-weight:650}
 .sent-ref b{display:block;font-size:1.45rem;color:#023A8F;letter-spacing:.04em;margin-top:2px}
 .wa-go{border:0!important;display:inline-flex!important;align-items:center;gap:10px;justify-content:center;background:#1F8A4C!important;color:#fff!important;margin:10px 0 8px;padding:13px 22px!important}
 .wa-go svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+
+.qlbl{font-weight:600;font-size:.92rem;margin:14px 0 8px}
+.qlbl .opt{font-weight:400;color:var(--ink-2);font-size:.82rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border-radius:12px}
+.chip{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 .9rem var(--f);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,color .15s,transform .15s}
+.chip:hover{border-color:#2357C6;transform:translateY(-1px)}
+.chip[aria-checked="true"]{background:#2357C6;border-color:#2357C6;color:#fff;box-shadow:0 4px 12px rgba(35,87,198,.25)}
+.chip.ns{border-style:dashed;color:var(--ink-2)}
+.chip.ns[aria-checked="true"]{color:#fff}
+.chips.bad{outline:2px solid #B3261E;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -585,21 +595,24 @@ footer b{color:#fff;font-weight:650}
         </div>
       </fieldset>
       <div class="qmore" id="qmore" hidden>
-        <label for="qq">Quantity or size</label>
-        <input id="qq" name="Quantity / size" placeholder="e.g. 4 cameras, 2 billing counters, 5-page website">
-        <div class="qrow">
-          <div><label for="qw">When do you need it?</label>
-          <select id="qw" name="Needed by"><option value="" disabled selected>Select one</option><option>Urgent, this week</option><option>Within this month</option><option>In 1 to 3 months</option><option>Just planning</option></select></div>
-          <div><label for="qv">Send the quotation by</label>
-          <select id="qv" name="Send quote by"><option>Email and WhatsApp</option><option>Email</option><option>WhatsApp</option></select></div>
-        </div>
+        <p class="qlbl" id="qqLbl">Size of your site</p>
+        <div class="chips" id="qqChips" role="radiogroup" aria-labelledby="qqLbl"></div>
+        <input type="hidden" id="qq" name="Quantity / size">
+        <p class="qlbl" id="qwLbl">When do you need it?</p>
+        <div class="chips" id="qwChips" role="radiogroup" aria-labelledby="qwLbl"></div>
+        <input type="hidden" id="qw" name="Needed by">
+        <label for="qv">Send the quotation by</label>
+        <select id="qv" name="Send quote by"><option>Email and WhatsApp</option><option>Email</option><option>WhatsApp</option></select>
       </div>
+      <p class="qlbl" id="qtLbl">Best time to call you <span class="opt">(optional)</span></p>
+      <div class="chips" id="qtChips" role="radiogroup" aria-labelledby="qtLbl"></div>
+      <input type="hidden" id="qt" name="Best time to call">
       <label for="m">Details</label>
       <textarea id="m" name="Details" placeholder="Area, shop size, number of counters..." required></textarea>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="err" id="err" role="alert"></p>
       <button class="btn send" type="submit" id="sendbtn">Send enquiry</button>
-      <p class="note">All fields are required. We usually reply the same day, and quotations within 24 hours.</p>
+      <p class="note">All fields except best time to call are required. We usually reply the same day, and quotations within 24 hours.</p>
       </div>
       <div class="sent" id="sent" hidden>
         <div class="sent-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -794,11 +807,11 @@ footer b{color:#fff;font-weight:650}
     var qsw=f.querySelector('.qsw'),wantQ=document.getElementById('qYes').checked;
     qsw.classList.remove('bad');
     if(!wantQ&&!document.getElementById('qNo').checked){checks.splice(5,0,['qYes',function(){return false},'Tell us if you would like a quotation.'])}
-    else if(wantQ){checks.splice(5,0,['qq',function(v){return v.length>0},'Enter the quantity or size you need.'],['qw',function(v){return !!v},'Select when you need it.'])}
+    else if(wantQ){checks.splice(5,0,['qq',function(v){return v.length>0},'Choose the quantity or size you need.'],['qw',function(v){return !!v},'Choose when you need it.'])}
     for(var i=0;i<checks.length;i++){var el=document.getElementById(checks[i][0]);el.classList.remove('bad')}
     for(i=0;i<checks.length;i++){
       var el=document.getElementById(checks[i][0]);
-      if(!checks[i][1]((el.value||'').trim())){(el.type==='radio'?qsw:el).classList.add('bad');err.textContent=checks[i][2];el.focus();return}
+      if(!checks[i][1]((el.value||'').trim())){var bx=el.type==='radio'?qsw:(el.type==='hidden'?document.getElementById(el.id+'Chips'):el);bx.classList.add('bad');err.textContent=checks[i][2];if(el.type==='hidden')bx.scrollIntoView({block:'center',behavior:'smooth'});else el.focus();return}
     }
     err.textContent='';
     var data={};new FormData(f).forEach(function(v,k){data[k]=typeof v==='string'?v.trim():v});
@@ -806,7 +819,7 @@ footer b{color:#fff;font-weight:650}
     if(!wantQ){delete data['Quantity / size'];delete data['Needed by'];delete data['Send quote by']}
     var dt=new Date(),p2=function(x){return('0'+x).slice(-2)};
     data['Ref no']='MK-'+(wantQ?'Q':'E')+'-'+p2(dt.getDate())+p2(dt.getMonth()+1)+'-'+(100+Math.floor(Math.random()*900));
-    data['Details']+='\n\n--- Ref: '+data['Ref no']+' | '+(wantQ?'Quotation | Qty: '+data['Quantity / size']+' | Needed by: '+data['Needed by']+' | Send by: '+data['Send quote by']:'Enquiry');
+    data['Details']+='\n\n--- Ref: '+data['Ref no']+' | '+(wantQ?'Quotation | Qty: '+data['Quantity / size']+' | Needed by: '+data['Needed by']+' | Send by: '+data['Send quote by']:'Enquiry')+(data['Best time to call']?' | Call: '+data['Best time to call']:'');
     btn.disabled=true;btn.textContent='Sending...';
     var ac=window.AbortController?new AbortController():null, to=setTimeout(function(){if(ac)ac.abort()},20000);
     fetch('https://script.google.com/macros/s/AKfycbyXyWmgH5GuBwW5xwsGQurQLVR75fjZOiojMPme-8mG2-WOJB8fpRVyLdu74GK1gpzJ/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),redirect:'follow',signal:ac?ac.signal:undefined})
@@ -893,6 +906,52 @@ footer b{color:#fff;font-weight:650}
   d.addEventListener('close',function(){home.parentNode.insertBefore(f,home)});
   var c=document.getElementById('contact'),tab=document.getElementById('enqTab');
   if('IntersectionObserver' in window&&c)new IntersectionObserver(function(es){tab.style.display=es[0].isIntersecting&&!d.open?'none':''},{threshold:.25}).observe(c);
+})();
+</script>
+<script>
+(function(){
+  var U=['1 to 5 users','6 to 20 users','21 to 50 users','50+ users'], SZ=['Small','Medium','Large','Multiple locations'];
+  var Q={
+    'Video surveillance (CCTV cameras)':['How many cameras?',['1 to 4','5 to 8','9 to 16','17 to 32','32+'],' cameras'],
+    'POS billing system':['How many billing counters?',['1','2 to 3','4 to 6','7+'],' counters'],
+    'Barcode / RFID':['How many scanners or printers?',['1','2 to 5','6 to 10','10+'],' devices'],
+    'EAS anti-theft':['How many entrances?',['1','2','3 to 4','5+'],' entrances'],
+    'Fire alarm':['How many floors?',['1','2 to 3','4 to 6','7+'],' floors'],
+    'Access control / video door phone':['How many doors?',['1','2 to 4','5 to 10','10+'],' doors'],
+    'Intrusion detection / burglar alarm':['Size of your site',SZ,''],
+    'Entrance control (turnstile / boom barrier)':['How many entry lanes?',['1','2','3 to 4','5+'],' lanes'],
+    'Intercom system':['How many extensions?',['2 to 5','6 to 10','11 to 25','25+'],' extensions'],
+    'Networking & Wi-Fi':['How big is the area?',['Up to 1,000 sq ft','1,000 to 5,000 sq ft','5,000+ sq ft','Multiple floors'],''],
+    'Cyber security / firewall':['How many users or PCs?',U,''],
+    'Data storage (NAS / SAN)':['How much data?',['Up to 2 TB','2 to 10 TB','10 to 50 TB','50 TB+'],''],
+    'Backup & disaster recovery':['How much data?',['Up to 2 TB','2 to 10 TB','10 to 50 TB','50 TB+'],''],
+    'Cloud / Microsoft 365':['How many users?',U,''],
+    'VDI / virtualization':['How many users?',U,''],
+    'Software licences':['How many users or PCs?',U,''],
+    'Projection, audio & video':['How many rooms?',['1','2 to 3','4 to 6','7+'],' rooms'],
+    'PA system':['How many zones or floors?',['1','2 to 3','4 to 6','7+'],' zones'],
+    'Home / office automation':['What size?',['1 to 2 BHK or small office','3 to 4 BHK or medium office','Villa or large office','Multiple locations'],''],
+    'Light management (LMS)':['What size?',['Small','Medium','Large','Multiple locations'],''],
+    'Website development':['What kind of website?',['Basic (up to 5 pages)','Business (6 to 15 pages)','E-commerce store','Not decided'],''],
+    'Business email / domain':['How many email users?',U,''],
+    'Android app':['What kind of app?',['Simple app','Business app with login','E-commerce app','Custom software'],''],
+    'Web app':['What kind of app?',['Simple app','Business app with login','E-commerce app','Custom software'],'']
+  };
+  var NS='Not sure, need your advice';
+  function chips(box,input,opts,suffix){
+    box.innerHTML='';input.value='';
+    opts.forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='chip'+(o===NS?' ns':'');b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.textContent=o;
+      b.addEventListener('click',function(){box.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-checked','false')});b.setAttribute('aria-checked','true');
+        input.value=(o===NS||!suffix)?o:o+suffix;box.classList.remove('bad');var e=document.getElementById('err');if(e)e.textContent=''});
+      box.appendChild(b);
+    });
+  }
+  var sel=document.getElementById('s');if(!sel)return;
+  function setQ(){var q=Q[sel.value]||['Size of your site',SZ,''];document.getElementById('qqLbl').textContent=q[0];chips(document.getElementById('qqChips'),document.getElementById('qq'),q[1].concat([NS]),q[2])}
+  sel.addEventListener('change',setQ);setQ();
+  chips(document.getElementById('qwChips'),document.getElementById('qw'),['Urgent (within 7 days)','Within 15 days','This month','In 1 to 3 months','Just exploring']);
+  chips(document.getElementById('qtChips'),document.getElementById('qt'),['Morning','Afternoon','Evening']);
 })();
 </script>
 </body>
