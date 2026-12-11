@@ -352,6 +352,12 @@ footer b{color:#fff;font-weight:650}
 .chip.ns{border-style:dashed;color:var(--ink-2)}
 .chip.ns[aria-checked="true"]{color:#fff}
 .chips.bad{outline:2px solid #B3261E;outline-offset:4px}
+
+nav a.enq{border:2px solid #2357C6;color:#2357C6;padding:6px 14px}
+nav a.enq:hover,nav a.enq:focus-visible{background:#2357C6;color:#fff}
+.btn.quote{background:#2357C6;border-color:#2357C6;color:#fff}
+.btn.quote:hover{background:#1B46A3;border-color:#1B46A3}
+@media (max-width:1240px){nav a.enq{padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -368,6 +374,7 @@ footer b{color:#fff;font-weight:650}
       <a href="#how">How we work</a>
       <a href="#contact">Contact</a>
       <a href="#careers" data-careers>Careers</a>
+      <a href="#contact" class="enq" data-enq>Enquiry / Quote</a>
       <a href="/online/" class="shop">Shop Online</a>
     </nav>
     <span class="acts"><a class="btn shopm" href="/online/">Shop</a><a class="btn ghost" href="tel:+919638851961">Call<span class="num">&nbsp;96388 51961</span></a></span>
@@ -382,6 +389,7 @@ footer b{color:#fff;font-weight:650}
       <p class="lede">M K Technosys connects your business with networking, Wi-Fi, cloud and POS billing, protects it with CCTV, fire alarm, access control and cyber security, and empowers it with AV, automation, websites and apps. One Ahmedabad team handles everything, from site visit to after-sales service.</p>
       <div class="ctas">
         <a class="btn wa" href="https://wa.me/919638851961?text=Hello%20M%20K%20Technosys%2C%20I%20need%20help%20with%20my%20shop." target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn quote" href="#contact" data-enq="quote">Get a quotation</a>
         <a class="btn ghost" href="#services">See services</a>
       </div>
       <p class="where">Based in Ahmedabad. Serving clients across Gujarat and India.</p>
@@ -953,6 +961,13 @@ footer b{color:#fff;font-weight:650}
   chips(document.getElementById('qwChips'),document.getElementById('qw'),['Urgent (within 7 days)','Within 15 days','This month','In 1 to 3 months','Just exploring']);
   chips(document.getElementById('qtChips'),document.getElementById('qt'),['Morning','Afternoon','Evening']);
 })();
+</script>
+<script>
+document.querySelectorAll('[data-enq]').forEach(function(a){a.addEventListener('click',function(e){
+  var t=document.getElementById('enqTab'),d=document.getElementById('enqDlg');if(!t||!d||!d.showModal)return;
+  e.preventDefault();t.click();
+  if(a.getAttribute('data-enq')==='quote'){var y=document.getElementById('qYes');if(y&&!y.checked){y.checked=true;y.dispatchEvent(new Event('change',{bubbles:true}))}}
+})});
 </script>
 </body>
 </html>
