@@ -71,7 +71,7 @@ nav a.shop:hover,nav a.shop:focus-visible{background:#C27C00;color:#fff}
 @media (max-width:1000px){.top .num{display:none}}
 @media (max-width:480px){.top .btn{padding:8px 13px}.top .acts{gap:6px!important}}
 .top .shopm{display:none;background:#E89B00;border-color:#E89B00;color:#fff}
-@media (max-width:960px){nav{display:none}.top .shopm{display:inline-flex}.top .acts{display:flex;gap:8px}}
+@media (max-width:1000px){nav{display:none}.top .shopm{display:inline-flex}.top .acts{display:flex;gap:8px}}
 @media (max-width:480px){.top .num{display:none}.brand small{display:none}.brand b{font-size:.98rem;white-space:nowrap}.logo{height:72px}.top .wrap{height:88px}}
 .brand{flex-direction:column;align-items:center;gap:3px}.logo{height:90px}.brand b{font-size:.86rem!important;white-space:nowrap!important;letter-spacing:.01em;text-align:center}
 @media (max-width:480px){.logo{height:56px}.brand b{font-size:.7rem!important}}
@@ -361,6 +361,27 @@ nav a.enq:hover,nav a.enq:focus-visible{background:#2357C6;color:#fff}
 @media (max-width:1240px){nav a.enq{padding:6px 10px}}
 
 /* phone: one tidy bottom bar instead of floating buttons */
+@media (max-width:1500px){nav{gap:2px;font-size:.95rem}nav a{padding:8px 10px}}
+@media (max-width:1200px){nav a{padding:7px 8px}nav{font-size:.9rem}}
+@media (max-width:1100px){nav a{padding:6px 6px}nav{font-size:.84rem;gap:0}}
+@media (min-width:1001px) and (max-width:1440px){.top .acts .num{display:none}}
+nav a.dom{color:#6B4FBB}
+nav a.dom:hover,nav a.dom:focus-visible{background:#6B4FBB;color:#fff}
+.dombox{background:linear-gradient(135deg,#2A1F5C,#6B4FBB);color:#fff;border-radius:22px;padding:34px 30px;box-shadow:0 18px 40px -14px rgba(107,79,187,.55)}
+.dombox h2{color:#fff;margin:0 0 6px}
+.dombox .intro{color:#E4DDFB;margin:0 0 20px;max-width:680px}
+.dsearch{display:flex;gap:8px;background:#fff;border-radius:999px;padding:6px;max-width:640px}
+.dsearch input{flex:1;min-width:0;border:0;outline:0;font:500 1.05rem var(--f);padding:10px 16px;border-radius:999px;color:var(--ink)}
+.dsearch button{border:0;border-radius:999px;background:#E89B00;color:#fff;font:700 1rem var(--f);padding:10px 22px;cursor:pointer}
+.dsearch button:hover,.dsearch button:focus-visible{background:#C27C00}
+.dtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.dtiles a{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:16px;color:#fff;text-decoration:none;transition:transform .2s,background .2s}
+.dtiles a:hover,.dtiles a:focus-visible{transform:translateY(-3px);background:rgba(255,255,255,.18)}
+.dtiles svg{width:34px;height:34px;flex:none;fill:none;stroke:#FFD27A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dtiles b{display:block;font-size:1.02rem}
+.dtiles span{font-size:.88rem;color:#E4DDFB;line-height:1.4}
+.dnote{margin-top:16px;font-size:.86rem;color:#D3C9F5}
+@media (max-width:760px){.dtiles{grid-template-columns:1fr}.dombox{padding:26px 18px}.dsearch button{padding:10px 16px}}
 .mbar{display:none}
 @media (max-width:640px){
   .enqtab,.cartab,.fab{display:none!important}
@@ -390,6 +411,7 @@ nav a.enq:hover,nav a.enq:focus-visible{background:#2357C6;color:#fff}
       <a href="#how">How we work</a>
       <a href="#contact">Contact</a>
       <a href="#careers" data-careers>Careers</a>
+      <a href="#domains" class="dom">Domains &amp; Email</a>
       <a href="#contact" class="enq" data-enq>Enquiry / Quote</a>
       <a href="/online/" class="shop">Shop Online</a>
     </nav>
@@ -479,6 +501,26 @@ nav a.enq:hover,nav a.enq:focus-visible{background:#2357C6;color:#fff}
           <li><i class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M9 12l-2 2 2 2M15 12l2 2-2 2"/></svg></i><b>Web app development</b> Online software such as billing, CRM, order and stock management, built around how your business works</li>
         </ul>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="domains">
+  <div class="wrap">
+    <div class="dombox">
+      <h2>Domains, business email &amp; hosting</h2>
+      <p class="intro">Check if your business name is free as a website address, then buy the domain, professional email and hosting in one place. We help you set it all up.</p>
+      <form class="dsearch" action="https://mktechnosys.supersite2.myorderbox.com/domain-registration/index.php" method="post" target="_blank" role="search" aria-label="Search for a domain name">
+        <input type="hidden" name="action" value="check_availability">
+        <input type="text" name="txtDomainName" placeholder="yourbusiness.in" aria-label="Domain name" required autocomplete="off" spellcheck="false">
+        <button type="submit">Search</button>
+      </form>
+      <div class="dtiles">
+        <a href="https://mktechnosys.supersite2.myorderbox.com/domain-registration/index.php" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"/></svg><div><b>Domain names</b><span>.in, .com, .co.in and 600+ more</span></div></a>
+        <a href="https://mktechnosys.supersite2.myorderbox.com/google_apps.php" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M6 14l18 13 18-13"/></svg><div><b>Business email</b><span>Google Workspace, Titan and business email on your own domain</span></div></a>
+        <a href="https://mktechnosys.supersite2.myorderbox.com/web-hosting/linux-php-hosting.php" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="7" width="32" height="12" rx="2"/><rect x="8" y="23" width="32" height="12" rx="2"/><path d="M14 13h2M14 29h2M18 41h12M24 35v6"/></svg><div><b>Web hosting &amp; SSL</b><span>Linux and WordPress hosting with SSL certificates</span></div></a>
+      </div>
+      <p class="dnote">Opens our online store in a new tab. Need help choosing? <a href="#contact" data-enq style="color:#FFD27A;font-weight:700">Send us an enquiry</a>.</p>
     </div>
   </div>
 </section>
